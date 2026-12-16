@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "i2c-bus-lockup-recovery"
+version = "0.1.0"
+description = "Hardware-backed embedded firmware RL environment: I2C bus lockup (SDA stuck low) 9-clock GPIO recovery, CRC-8 validation, and fault-tolerant retries."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "verifiers>=0.1.0",
+    "datasets>=2.19.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
