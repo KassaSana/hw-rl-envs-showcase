@@ -1,14 +1,14 @@
-# `hw-rl-envs-showcase` — Hardware-Backed Embedded Firmware RL Environment
+# hw-rl-envs-showcase
 
-A self-contained **Harbor v1.0** & **Prime Intellect `verifiers`** reinforcement learning environment for bare-metal embedded C firmware debugging under deterministic hardware fault injection.
+[![ci](https://github.com/KassaSana/hw-rl-envs-showcase/actions/workflows/ci.yml/badge.svg)](https://github.com/KassaSana/hw-rl-envs-showcase/actions/workflows/ci.yml)
+
+A firmware debugging task for coding agents. The agent gets an I2C sensor driver in C that compiles and passes its basic test, but fails when the bus misbehaves. A simulator injects the faults, so no hardware is needed. Packaged for Harbor v1.0 and Prime Intellect `verifiers`.
 
 ## Why This Exists
 
-Frontier coding models compile embedded firmware ~99% of the time, yet fail silently at runtime on real hardware faults (bus lockups, clock stretching, EMI corruption, DMA overruns, RTOS priority inversion, flash power-loss).
-
-This public showcase task (**`i2c-bus-lockup-recovery`**) demonstrates our verification methodology:
+Firmware can compile cleanly and pass a basic test while still failing when a bus locks up or a sensor returns corrupted data. The `i2c-bus-lockup-recovery` task checks for that:
 - The starter firmware compiles cleanly (`gcc -std=c11 -Wall -Wextra -Werror -O2`) and **passes** its nominal smoke test (`make smoke`).
-- Under our deterministic register-level I2C bus simulator and 8 hidden hardware fault scenarios (SDA stuck low, 9-clock GPIO SCL bus-clear waveform check, permanent SDA short deadlock check, Sensirion CRC-8 validation, transient NACKs, clock-stretching timeouts), the starter scores **0/8 (`reward = 0.00`)** while the reference oracle scores **8/8 (`reward = 1.00`)**.
+- Under a deterministic register-level I2C bus simulator and 8 hidden hardware fault scenarios (SDA stuck low, 9-clock GPIO SCL bus-clear waveform check, permanent SDA short deadlock check, Sensirion CRC-8 validation, transient NACKs, clock-stretching timeouts), the starter scores **0/8 (`reward = 0.00`)** while the reference oracle scores **8/8 (`reward = 1.00`)**.
 
 ## Verified Results
 
@@ -53,12 +53,6 @@ cd prime-showcase/i2c_bus_lockup_env
 prime env push
 ```
 
-## Private Commercial Pack (4 Additional Harbor v1.0 Tasks)
+## Related tasks
 
-Four additional private, non-contaminated Harbor v1.0 embedded firmware environments built to the same verification standard are available for commercial licensing (non-exclusive or exclusive):
-1. **`dma-ringbuf-overrun`** — STM32-style circular DMA `NDTR` wrap-around + UART Overrun Error (`ORE`) recovery (8 fault scenarios)
-2. **`rtos-priority-inversion-watchdog`** — Preemptive RTOS transitive priority inheritance + hardware watchdog starvation (7 fault scenarios)
-3. **`can-busoff-recovery-arb`** — Industrial CAN TX priority queue eviction + ISO 11898 Bus-Off recovery (6 fault scenarios)
-4. **`spi-flash-powerloss-atomic`** — 4-sector SPI NOR flash (`1->0` physics, mid-program power-loss torn write, wear budget) (6 fault scenarios)
-
-For evaluation access or custom embedded/RTOS/protocol RL task batches, reach out via GitHub or DataVendor.
+I have four more tasks in the same format that are not public: DMA ring-buffer overrun, RTOS priority inversion with a watchdog, CAN bus-off recovery, and SPI flash power loss. To ask about them, reach out through my GitHub profile.

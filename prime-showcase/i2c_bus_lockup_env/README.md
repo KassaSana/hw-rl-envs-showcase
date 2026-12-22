@@ -13,4 +13,4 @@ prime env push
 
 ## What This Evaluates
 - Compile-clean (`-Wall -Wextra -Werror`) bare-metal C firmware that passes nominal smoke tests but fails under 8 injected hardware faults (SDA stuck low, 9-clock GPIO SCL bus-clear waveform verification, permanent SDA short deadlock check, Sensirion CRC-8 validation, NACK recovery, clock-stretch timeout).
-- Four additional private Harbor v1.0 tasks (Circular DMA ORE, RTOS Priority Inheritance + WDT, CAN Bus-Off Recovery, SPI NOR Flash Power-Loss Atomicity) are available for commercial licensing on DataVendor / direct contract.
+- Four more tasks in the same format are not public. See the main README.
